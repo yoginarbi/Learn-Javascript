@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Buka Folder / File</title>
+	</head>
+	<body>
+		<h3>Buka Folder atau File</h3>
+		<button id="openFile">Buka File</button>
+		<button id="openFolder">Buka Folder</button>
+
+		<pre id="output"></pre>
+
+		<script>
+			const output = document.getElementById("output");
+
+			// Buka File
+			document.getElementById("openFile").addEventListener("click", async () => {
+				const [fileHandle] = await window.showOpenFilePicker();
+				const file = await fileHandle.getFile();
+				const text = await file.text();
+				output.textContent = text;
+			});
+
+			// Buka Folder
+			document.getElementById("openFolder").addEventListener("click", async () => {
+				const dirHandle = await window.showDirectoryPicker();
+				output.textContent = "Isi folder:\n";
+
+				for await (const [name, handle] of dirHandle.entries()) {
+					output.textContent += `${handle.kind}: ${name}\n`;
+				}
+			});
+		</script>
+	</body>
+</html>
